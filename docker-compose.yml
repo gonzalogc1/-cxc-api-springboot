@@ -1,0 +1,23 @@
+# No es necesaria la versión, como indicaba la advertencia.
+
+services:
+  # Servicio para la Base de Datos PostgreSQL
+  postgresql_db:
+    image: postgres:15-alpine
+    container_name: cxc_postgres_db
+    restart: always
+    environment:
+      # Credenciales que tu API usará para conectarse
+      POSTGRES_USER: 'admin'
+      POSTGRES_PASSWORD: 'admin'
+      POSTGRES_DB: 'cxc_store_db'
+    ports:
+      # Mapea el puerto del contenedor (derecha) al de tu máquina (izquierda)
+      # Esto permite que tu app local se conecte a localhost:5432
+      - "5432:5432"
+    volumes:
+      # Persiste los datos de la base de datos para que no se borren
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
