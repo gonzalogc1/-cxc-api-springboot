@@ -30,4 +30,4 @@ COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8084
 
 # Comando para iniciar la aplicación
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+CMD ["sh", "-c", "java -jar /app/app.jar --server.port=$PORT"]
