@@ -12,7 +12,8 @@ COPY pom.xml .
 RUN mvn dependency:go-offline
 
 # Copiamos el resto del código fuente y construimos el JAR
-COPY src ./src
+# Forzar rebuild sin caché
+ARG CACHEBUST=1
 RUN mvn clean package -DskipTests
 
 # ETAPA 2: Ejecución
