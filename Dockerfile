@@ -18,7 +18,7 @@ RUN mvn clean package -DskipTests
 # ETAPA 2: Ejecución
 # Usamos una imagen base ligera, solo con el JRE necesario para ejecutar.
 # Usamos Java 21 para ser consistentes.
-FROM openjdk:21-jdk-slim
+FROM eclipse-temurin:21-jre-jammy
 
 # Establecemos el directorio de trabajo
 WORKDIR /app
