@@ -40,8 +40,8 @@ public class Producto {
     @Size(max = 150)
     private String nombre;
 
-    @Lob
-    @Column(name = "descripcion_larga")
+    // Parche
+    @Column(name = "descripcion_larga", columnDefinition = "text")
     private String descripcionLarga;
 
     @NotNull
